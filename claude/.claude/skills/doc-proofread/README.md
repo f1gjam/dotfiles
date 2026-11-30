@@ -11,6 +11,8 @@ A proofreading pass, done by the model, on all prose it wrote or changed:
 - professional tone: clear, neutral, direct; no slang, filler, emoji or blame
 - consistent names, numbers and dates
 
+It then always re-reads the whole document, not only the edited parts, to make sure it has no contradictions or conflicting wording or messaging, uses the same terms throughout, and has no stale summaries or headings. Where two statements conflict on a fact and the right one isn't clear, it asks rather than guessing.
+
 It keeps the meaning: facts, numbers, owners, dates and scope are never changed. Code, commands, paths, URLs and quoted text are left alone. If `codespell` is installed, it is run as an extra spelling check.
 
 ## Needs

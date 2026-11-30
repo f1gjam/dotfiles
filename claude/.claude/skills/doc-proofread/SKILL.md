@@ -1,6 +1,6 @@
 ---
 name: doc-proofread
-description: Proofread any document you create or edit (Markdown, text, Word-style docs, emails, Slack or ticket text, README files) for professional tone, spelling, grammar and punctuation before finishing the task. Use after writing or editing any document, and whenever the user asks to "proofread", "check spelling", "check grammar", "make it sound professional" or "tidy the wording".
+description: Proofread any document you create or edit (Markdown, text, Word-style docs, emails, Slack or ticket text, README files) for professional tone, spelling, grammar and punctuation, then re-read the whole document to remove contradictions and conflicting wording or messaging, before finishing the task. Use after writing or editing any document, and whenever the user asks to "proofread", "check spelling", "check grammar", "make it sound professional" or "tidy the wording".
 ---
 
 # doc-proofread
@@ -20,6 +20,18 @@ Read the whole text you wrote or changed, line by line, and fix:
    - No blame or emotive wording about people or teams; describe facts and next steps.
    - Same name for the same thing throughout (teams, systems, products).
 5. **Consistency.** Numbers, dates and units written the same way everywhere; dates absolute (`30 November 2026`, not "next Monday").
+
+## Full re-read (always)
+
+After the line-by-line pass, **re-read the entire document from top to bottom**, not just the parts you changed. Do this every time, even after a small edit. Check that:
+
+- **No contradictions.** The same fact (number, date, owner, status, decision, scope) is stated the same way everywhere, for example in the summary, the body, tables and conclusions.
+- **No conflicting wording or messaging.** Recommendations, risks, statuses and conclusions agree with each other; one section doesn't say "on track" while another says "at risk".
+- **Consistent terminology.** One name per team, system, product or concept, and the same abbreviation throughout.
+- **Consistent tone and voice** from start to finish, including new text sitting next to old text.
+- **Nothing stale.** Headings, summaries, tables of contents and cross-references still match the content after your edits.
+
+Fix any wording that conflicts. If two statements conflict on a **fact** and you can't tell which is right, don't pick one: ask the user.
 
 Then, if `codespell` is installed, run it as a second check on the files you changed:
 

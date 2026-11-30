@@ -12,6 +12,7 @@
 ## Professional wording (every document)
 
 - Every document you create or edit (Markdown, README, summary, email, Slack or ticket text) gets the `doc-proofread` pass before you say the task is done: professional tone, spelling, grammar and punctuation.
+- Always finish by re-reading the entire document, not just the edited parts, so it is consistent throughout, with no contradictions or conflicting wording or messaging. Ask if conflicting facts can't be resolved.
 - Use one spelling variant per document: match the existing text; British English for new documents.
 - Fix wording only. Never change facts, numbers, owners, dates or scope while proofreading.
 
