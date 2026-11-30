@@ -9,6 +9,12 @@
 - Keep backups in a `drive-sync-backups/` folder beside the document, not in `$TMPDIR` (it is cleared on reboot).
 - Never print or store gcloud access tokens.
 
+## Professional wording (every document)
+
+- Every document you create or edit (Markdown, README, summary, email, Slack or ticket text) gets the `doc-proofread` pass before you say the task is done: professional tone, spelling, grammar and punctuation.
+- Use one spelling variant per document: match the existing text; British English for new documents.
+- Fix wording only. Never change facts, numbers, owners, dates or scope while proofreading.
+
 ## Markdown formatting (every .md file)
 
 - After writing or editing any Markdown file, run the `markdown-format-check` skill's script on it and fix everything it reports before saying the task is done. Use `--allow-html` for files with red review spans and `--slack` for files going to Slack or Google.
