@@ -1,4 +1,4 @@
-include /opt/homebrew/share/nanorc/*.nanorc
+include "/opt/homebrew/share/nano/*.nanorc"
 set linenumbers
 set tabsize 4
 set tabstospaces
