@@ -14,7 +14,7 @@ Scope: **uploaded files** (`.md`, `.txt`, `.csv`, `.pdf`, ...). Native Google Do
 - **Never upload, overwrite, pin a revision, or change anything on Drive without an explicit yes** from the user in this turn, via AskUserQuestion. Approval for one sync does not cover the next.
 - **Never change sharing.** No permission create/update/delete calls, ever. Never delete files, comments or revisions.
 - **Always update the existing file ID** (PATCH). Never create a new file to "replace" one: that changes the link and loses sharing.
-- **Never print the access token** or put it in a file. Keep it inside the command.
+- **Never print access tokens or credentials** or put them in a file. Never run `gws auth export`.
 - **Use the `gws` CLI (googleworkspace-cli) for every Drive call. Do not use `curl`.** Do not use `gws drive +upload`: it is a helper that sets metadata (name, parents). Use `gws drive files update --upload` only.
 - Do not put the user's name, email, project or file contents into any request except to Google's own Drive API for the file they named.
 - Report outcomes faithfully. If a check fails or was skipped, say so.
@@ -23,10 +23,14 @@ Scope: **uploaded files** (`.md`, `.txt`, `.csv`, `.pdf`, ...). Native Google Do
 
 - Shell state does not persist between Bash calls: redefine the variables in every call.
 - Needs the Google Workspace CLI: `command -v gws` must work and `gws --version` must start `gws 0.` from googleworkspace-cli (https://github.com/googleworkspace/cli). A different `gws` exists (a git-workspace tool in Homebrew, whose output is "Not in a workspace"): if you see that, stop and tell the user.
-- `gws` and `gcloud` write under `~/.config`, which the sandbox blocks (`discoveryError: Operation not permitted`). Run gws/gcloud commands with `dangerouslyDisableSandbox: true` and tell the user why. Mention `/sandbox` if relevant.
-- Auth: `gws` takes the `gcloud` access token from `GOOGLE_WORKSPACE_CLI_TOKEN`. Set it inline in every call (see preamble); there is no `gws-auth` function to rely on.
-- `GOOGLE_APPLICATION_CREDENTIALS=/dev/null` stops `gws` reading a quota project from ADC, which causes "API not enabled" errors. Keep it. It replaces the old quota-project header.
-- Needs Drive scope. If a call returns `ACCESS_TOKEN_SCOPE_INSUFFICIENT`, tell the user to run `! gcloud auth login --enable-gdrive-access`. If `Reauthentication failed`, tell them to run `! gcloud auth login`. If the organisation blocks the scope, say so and offer manual export/paste instead; do not hunt for other credentials.
+- Use only `gws` for auth. Do not use `gcloud`. There is no `gws-auth` function to rely on.
+- `gws` writes under `~/.config/gws`, which the sandbox blocks (`discoveryError: Operation not permitted`). Run gws commands with `dangerouslyDisableSandbox: true` and tell the user why. Mention `/sandbox` if relevant.
+- Auth: `gws` uses its own saved login (`gws auth login`, stored encrypted in `~/.config/gws`). Check first with `gws auth status`: `auth_method` must not be `none`. The preamble unsets `GOOGLE_WORKSPACE_CLI_TOKEN`, because a token in that variable would override the saved login.
+- Sign-in is the user's job, because it opens a browser:
+  - No OAuth client yet (`client_config_exists: false`): tell the user to do the one-time setup in the README (a **Desktop app** OAuth client saved as `~/.config/gws/client_secret.json`). Do not run `gws auth setup`: it needs `gcloud`.
+  - Not signed in, exit code 2, `ACCESS_TOKEN_SCOPE_INSUFFICIENT` or an expired login: tell the user to run `! gws auth login --scopes https://www.googleapis.com/auth/drive`.
+  - If the organisation blocks the app or the scope, say so and offer manual export/paste instead; do not hunt for other credentials.
+- `GOOGLE_APPLICATION_CREDENTIALS=/dev/null` stops `gws` reading a quota project from any leftover Application Default Credentials, which causes "API not enabled" errors. Keep it.
 - Always pass `"supportsAllDrives": true` in `--params` where the method accepts it, or Shared Drive files return 404. `comments list` and `revisions list` have no such parameter and must not get it.
 - `gws` prints `Using keyring backend: keyring` before its JSON. Strip any line before the first `{` when saving JSON, or send stderr to `/dev/null` when the call succeeded.
 - `--dry-run` validates a call locally and sends nothing. Use it to check the URL and method before any write.
@@ -36,7 +40,7 @@ Common preamble (repeat in each call):
 
 ```bash
 ID=<fileId>
-export GOOGLE_WORKSPACE_CLI_TOKEN=$(gcloud auth print-access-token 2>/dev/null)
+unset GOOGLE_WORKSPACE_CLI_TOKEN
 export GOOGLE_APPLICATION_CREDENTIALS=/dev/null
 ```
 

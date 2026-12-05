@@ -1,7 +1,15 @@
-# BEGIN ANSIBLE MANAGED BLOCK
 include /opt/homebrew/share/nanorc/*.nanorc
 set linenumbers
 set tabsize 4
 set tabstospaces
+
+set constantshow
 unset mouse
-# END ANSIBLE MANAGED BLOCK
+set autoindent
+set softwrap
+set titlecolor brightwhite,blue
+set statuscolor brightwhite,green
+set keycolor brightcyan
+set functioncolor brightgreen
+set numbercolor brightyellow
+set selectedcolor brightwhite,magenta

@@ -175,6 +175,9 @@ cd ~/dotfiles && stow -v tmux
   default; run it outside Rex; manual steps are in `rex/README.md`).
   `rex/.stow-local-ignore` stops Stow linking these files and the README into
   `$HOME`.
+- Claude Code plugins, such as `diagram-design`, are not stowed. They live in
+  `~/.claude/plugins/` and `~/.claude/settings.json`, which are not tracked.
+  The install steps are in `claude/.claude/README.md` under "Plugins".
 - Nothing company-specific belongs in this repo. Company rules and skills are
   kept outside it.
 - `ssh` may need `--adopt` if `~/.ssh/config` already exists. Keep key files

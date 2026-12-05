@@ -27,6 +27,43 @@ Each skill folder has its own `README.md`.
 | [`graphviz-diagrams`](skills/graphviz-diagrams/README.md) | Makes Graphviz diagrams as a fully commented `.dot` plus a `.png`. | `.dot` and `.png` files only |
 | [`rex`](skills/rex/README.md) | Drives the Rex terminal app through its `rex` CLI: sessions, tabs, panes, running commands, reading output. Needs the `rex` CLI. | No files; Rex commands act on your terminal |
 
+## Plugins (installed, not stowed)
+
+Plugins are not part of the `claude` package. Claude Code keeps them in `~/.claude/plugins/` and records them in `settings.json`, and neither is tracked in dotfiles. Install them again on a new machine with the commands below.
+
+### diagram-design
+
+Third-party plugin ([`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design)) that makes diagrams as HTML or SVG and exports them to PNG or PDF. It adds the `diagram-design` skill and the commands `doctor`, `export-diagram`, `profile` and the `import-*` family (drawio, excalidraw, mermaid, plantuml).
+
+**Needs**
+
+- Claude Code with plugin support. Check: `claude --version`.
+- Internet access to GitHub for the install.
+- Python 3 with Playwright, for PNG and PDF export only. Check: `~/.venvs/diagram-design/bin/playwright --version`. Without it, `check` and SVG export still work.
+
+**Install**
+
+1. In Claude Code, add the marketplace and install the plugin:
+
+   ```text
+   /plugin marketplace add cathrynlavery/diagram-design
+   /plugin install diagram-design@diagram-design
+   ```
+
+2. Optional, for PNG and PDF export:
+
+   ```bash
+   python3 -m venv ~/.venvs/diagram-design
+   ~/.venvs/diagram-design/bin/pip install playwright
+   ~/.venvs/diagram-design/bin/playwright install chromium
+   ```
+
+**Update:** `/plugin marketplace update diagram-design`, then `/plugin update diagram-design@diagram-design`.
+
+**Writes anywhere?** Only the diagram files you ask for. Exports are written beside their source file.
+
+This is separate from the `graphviz-diagrams` skill, which makes `.dot` and `.png` files. The rule that Graphviz diagrams are delivered as `.dot` and `.png` still applies to Graphviz work.
+
 ## Shared with GitHub Copilot CLI
 
 The `copilot` package links `~/.copilot/copilot-instructions.md` to this `CLAUDE.md`, and Copilot's `settings.json` lists `~/.claude/skills` in `skillDirectories`. So Copilot uses the same rules and skills: write them so they make sense in both tools. See `~/.copilot/README.md`.
