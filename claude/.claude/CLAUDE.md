@@ -15,6 +15,7 @@
 - Always finish by re-reading the entire document, not just the edited parts, so it is consistent throughout, with no contradictions or conflicting wording or messaging. Ask if conflicting facts can't be resolved.
 - Use one spelling variant per document: match the existing text; British English for new documents.
 - Fix wording only. Never change facts, numbers, owners, dates or scope while proofreading.
+- When the user asks for a document check or a full end-to-end review, use the `document-check` skill: read the whole document first, list every issue, ask one question at a time (re-checking after each answer how it affects the remaining questions and the document), then apply all agreed changes in one pass and re-read to confirm nothing is left.
 
 ## Markdown formatting (every .md file)
 

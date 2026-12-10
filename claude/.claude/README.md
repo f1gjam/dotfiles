@@ -6,7 +6,7 @@ Claude Code settings that apply to every project on this machine. The files here
 
 | Path | What it is | Source |
 | ---- | ---------- | ------ |
-| `CLAUDE.md` | Personal rules loaded in every session: Google Drive safety, professional wording (proofread every document), Markdown formatting check, Markdown for Google, facts and accuracy, text to paste elsewhere, engineering principles, skills and their docs (every skill has a README, kept in step with CLAUDE.md and READMEs), diagrams. | Link to dotfiles |
+| `CLAUDE.md` | Personal rules loaded in every session: Google Drive safety, professional wording (proofread every document; `document-check` for full reviews), Markdown formatting check, Markdown for Google, facts and accuracy, text to paste elsewhere, engineering principles, skills and their docs (every skill has a README, kept in step with CLAUDE.md and READMEs), diagrams. | Link to dotfiles |
 | `skills/` | Personal skills available everywhere (table below). | One link to `~/dotfiles/claude/.claude/skills/` |
 | `README.md` | This file. | Link to dotfiles |
 | `settings.json` | Machine settings. Not tracked in dotfiles. | Local |
@@ -22,6 +22,7 @@ Each skill folder has its own `README.md`.
 | [`gdoc-markdown-compat`](skills/gdoc-markdown-compat/README.md) | Rules and lint checks for Markdown that must look right in Google Docs. | No |
 | [`markdown-format-check`](skills/markdown-format-check/README.md) | Checks any Markdown file for formatting mistakes (unescaped `$`, broken bold, bad tables, headings, review spans, HTML left in Slack files). Run after every Markdown edit. | No (read-only) |
 | [`doc-proofread`](skills/doc-proofread/README.md) | Proofreads every document created or edited for professional tone, spelling, grammar and punctuation, then re-reads the whole document for contradictions and conflicting wording, without changing facts. | Only the document being edited |
+| [`document-check`](skills/document-check/README.md) | Full, interactive end-to-end review of a document: lists every contradiction, inconsistency, spelling, grammar and tone issue, asks one question at a time (re-checking after each answer what it affects), then applies all agreed changes in one pass and re-reads to confirm nothing is left. | Only the document being checked, with agreed changes |
 | [`jira-reply-tracker`](skills/jira-reply-tracker/README.md) | Finds Jira tickets where someone is waiting on your reply. | No (read-only) |
 | [`jira-create`](skills/jira-create/README.md) | Creates a Jira issue: asks for assignee, epic, description and acceptance criteria, writes the title, checks spelling and grammar, adds a cost estimate and a "costs approved before work starts" criterion when the work may cost money, shows the draft for approval. | Jira, only after you approve the draft |
 | [`graphviz-diagrams`](skills/graphviz-diagrams/README.md) | Makes Graphviz diagrams as a fully commented `.dot` plus a `.png`. | `.dot` and `.png` files only |
